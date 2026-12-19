@@ -12,7 +12,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from xml.etree.ElementTree import Element, SubElement, tostring
 
-from profile_theme import light_styles, load_config
+from profile_theme import light_styles, load_config, write_theme_pair
 
 QUERY = """
 query CommitCity($login: String!) {
@@ -240,6 +240,7 @@ def main(argv=None):
     source.add_argument("--user", help="Fetch the calendar for this GitHub login")
     parser.add_argument("--theme", choices=THEMES, default="midnight")
     parser.add_argument("--output", type=Path, default=Path("assets/commitcity.svg"))
+    parser.add_argument("--github-pair", action="store_true", help="Write fixed dark and light images for GitHub")
     args = parser.parse_args(argv)
     try:
         if args.fixture:
@@ -250,8 +251,11 @@ def main(argv=None):
                 parser.error("Set GITHUB_TOKEN to fetch live GitHub data.")
             payload = fetch(args.user, token)
         svg = render(parse_calendar(payload), args.theme)
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(svg, encoding="utf-8")
+        if args.github_pair:
+            write_theme_pair(args.output, svg)
+        else:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(svg, encoding="utf-8")
     except (ValueError, OSError) as exc:
         parser.exit(1, f"commitcity: {exc}\n")
 

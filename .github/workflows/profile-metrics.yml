@@ -30,7 +30,7 @@ jobs:
         run: python3 profile_metrics.py
       - name: Publish updated metrics
         run: |
-          git add -- assets/profile/metrics.svg profile/metrics.json
+          git add -- assets/profile/metrics.svg assets/profile/metrics-light.svg profile/metrics.json
           if git diff --cached --quiet; then
             exit 0
           fi

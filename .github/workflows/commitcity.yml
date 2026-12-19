@@ -24,10 +24,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.COMMITCITY_TOKEN || github.token }}
           COMMITCITY_USER: ${{ vars.COMMITCITY_USER || github.repository_owner }}
           COMMITCITY_THEME: ${{ vars.COMMITCITY_THEME || 'midnight' }}
-        run: python3 commitcity.py --user "$COMMITCITY_USER" --theme "$COMMITCITY_THEME"
+        run: python3 commitcity.py --user "$COMMITCITY_USER" --theme "$COMMITCITY_THEME" --github-pair
       - name: Publish updated SVG
         run: |
-          git add assets/commitcity.svg
+          git add -- assets/commitcity.svg assets/commitcity-light.svg
           if git diff --cached --quiet; then
             exit 0
           fi
