@@ -12,6 +12,8 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from xml.etree.ElementTree import Element, SubElement, tostring
 
+from profile_theme import light_styles, load_config
+
 QUERY = """
 query CommitCity($login: String!) {
   user(login: $login) {
@@ -23,14 +25,17 @@ query CommitCity($login: String!) {
   }
 }
 """
+CITY_CONFIG = load_config()
+CITY = CITY_CONFIG["city_palette"]
+CITY_LIGHT = CITY_CONFIG["city_light_palette"]
 # Background, text, empty tile, roof, and two visible wall colors.
 THEMES = {
-    "midnight": ("#070b15", "#f1f5f9", "#161f2e", "#52d8f5", "#12223c", "#203554"),
+    "midnight": tuple(CITY[key] for key in ("background", "ink", "ground", "roof", "right", "left")),
     "daylight": ("#f4f8fc", "#172b46", "#dbe6f1", "#3794fc", "#2464bb", "#194d92"),
     "sunset": ("#211327", "#ffe8dc", "#432640", "#ffae83", "#bd5476", "#853e67"),
 }
 TILE = 0.82
-NIGHT_ROOFS = ("#24549c", "#3688e4", "#52d8f5")
+NIGHT_ROOFS = tuple(CITY[key] for key in ("roof_low", "roof_medium", "roof"))
 # The week axis slopes down about 10° and the weekday axis about 34°.
 WEEK_STEP = (21, 3.9)
 WEEKDAY_STEP = (-18, 12)
@@ -150,12 +155,18 @@ def render(days, theme="midnight"):
     SubElement(svg, "rect", width=str(width), height=str(height), rx="24", fill=background)
     is_night = theme == "midnight"
     if is_night:
+        light_effects = (
+            f'.city-accent{{fill:{CITY_LIGHT["accent"]}}}'
+            f'.city-tiles polygon{{stroke:{CITY_LIGHT["edge"]}}}'
+            f'.city-platform{{filter:drop-shadow(0 5px 6px {CITY_LIGHT["shadow"]}35)}}'
+        )
+        SubElement(svg, "style").text = light_styles(CITY, CITY_LIGHT, light_effects)
         pattern = SubElement(SubElement(svg, "defs"), "pattern", id="city-grid",
                              width="60", height="60", patternUnits="userSpaceOnUse")
-        SubElement(pattern, "path", d="M0 60V0H60", fill="none", stroke="#263550",
+        SubElement(pattern, "path", d="M0 60V0H60", fill="none", stroke=CITY["grid"],
                    attrib={"stroke-opacity": "0.30"})
         SubElement(svg, "rect", width=str(width), height=str(height), rx="24", fill="url(#city-grid)")
-    muted = "#94a3b8" if is_night else ink
+    muted = CITY["muted"] if is_night else ink
     header = SubElement(svg, "g", fill=ink, attrib={"font-family": "system-ui, sans-serif"})
     SubElement(header, "text", x="18", y="62", attrib={
         "font-size": "46", "font-weight": "700",
@@ -166,7 +177,7 @@ def render(days, theme="midnight"):
     })
     command_accent = right if theme == "daylight" else roof
     span_days = (latest - earliest).days + 1
-    SubElement(command, "tspan", fill=command_accent).text = "$"
+    SubElement(command, "tspan", fill=command_accent, attrib={"class": "city-accent"}).text = "$"
     SubElement(command, "tspan").text = f" contribution-city --last {span_days}d"
     SubElement(command, "tspan", fill=muted, attrib={"font-size": "20"}).text = (
         "  # one building per active day"
@@ -177,15 +188,16 @@ def render(days, theme="midnight"):
     ):
         SubElement(header, "text", x=str(x), y=str(y), fill=color, attrib={
             "font-size": str(size), "text-anchor": align, "font-weight": str(weight),
+            **({"class": "city-accent"} if align == "end" and size == 46 else {}),
         }).text = label
 
     offset_x = (width - max_x - min_x) / 2 + 10
     offset_y = (height - max_y - min_y) / 2 - 10
     transform = f"translate({offset_x:.2f} {offset_y:.2f})"
-    city = SubElement(svg, "g", transform=transform)
+    city = SubElement(svg, "g", transform=transform, attrib={"class": "city-tiles"})
     outline = " L ".join(f"{x:.2f},{y:.2f}" for x, y in platform)
     SubElement(city, "path", d=f"M {outline} Z", fill=empty, stroke=muted,
-               attrib={"stroke-opacity": "0.32"})
+               attrib={"stroke-opacity": "0.32", "class": "city-platform"})
     for day, building in buildings:
         tile = SubElement(city, "g")
         SubElement(tile, "title").text = f"{day.date} · {day.count} contributions"
@@ -198,7 +210,7 @@ def render(days, theme="midnight"):
             SubElement(tile, "polygon", points=points_attr, fill=color, stroke=background,
                        attrib={"stroke-width": "0.65", "stroke-linejoin": "round"})
         if day.count:
-            add_windows(tile, building[:2], day.date, "#9be7f5" if is_night else ink, background)
+            add_windows(tile, building[:2], day.date, CITY["windows"] if is_night else ink, background)
     labels = SubElement(svg, "g", fill=muted, transform=transform, attrib={
         "font-family": "system-ui, sans-serif", "font-size": "18",
         "text-anchor": "middle", "dominant-baseline": "central",

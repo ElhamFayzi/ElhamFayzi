@@ -16,7 +16,11 @@
     "card": "#141923",
     "lavender": "#BB9AF7",
     "amber": "#E0AF68",
-    "red": "#F7768E"
+    "red": "#F7768E",
+    "terminal_shade": "#11131d",
+    "monogram_border": "#323a56",
+    "monogram_detail": "#414b6c",
+    "monogram_rule": "#3d4666"
   },
   "details": [
     {
@@ -228,5 +232,56 @@
         "PettyCourt at the SEO Tech Hackathon"
       ]
     ]
+  },
+  "light_palette": {
+    "background": "#F1F3F8",
+    "terminal_shade": "#EEF1F7",
+    "panel": "#F1F3F8",
+    "surface": "#E3E7F0",
+    "card": "#F6F8FA",
+    "border": "#D0D7E2",
+    "text": "#343B58",
+    "muted": "#526078",
+    "blue": "#2959AA",
+    "cyan": "#076678",
+    "lavender": "#7040A8",
+    "green": "#385F0D",
+    "amber": "#925B16",
+    "red": "#C74862",
+    "technology_icon": "#E1E7F3",
+    "monogram_border": "#CBD5E6",
+    "monogram_detail": "#8194B6",
+    "monogram_rule": "#AAB9D1",
+    "control_yellow": "#BF871A",
+    "control_green": "#5B8836"
+  },
+  "city_palette": {
+    "background": "#070b15",
+    "ink": "#f1f5f9",
+    "ground": "#161f2e",
+    "roof": "#52d8f5",
+    "right": "#12223c",
+    "left": "#203554",
+    "muted": "#94a3b8",
+    "grid": "#263550",
+    "roof_low": "#24549c",
+    "roof_medium": "#3688e4",
+    "windows": "#9be7f5"
+  },
+  "city_light_palette": {
+    "background": "#F1F5FC",
+    "ink": "#28344F",
+    "ground": "#E0EAF5",
+    "roof": "#A9E0F3",
+    "right": "#5482B3",
+    "left": "#80ACD2",
+    "muted": "#485A78",
+    "grid": "#AABED8",
+    "roof_low": "#7CB1D9",
+    "roof_medium": "#92C8E9",
+    "windows": "#183E69",
+    "accent": "#175889",
+    "edge": "#C1D2E5",
+    "shadow": "#506F94"
   }
 }

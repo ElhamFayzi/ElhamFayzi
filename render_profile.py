@@ -1,10 +1,11 @@
 """Generate the static profile README and its SVG components."""
-import json
 from html import escape
 from pathlib import Path
 from string import Template
 from textwrap import wrap
 from xml.etree.ElementTree import Element, SubElement, tostring
+
+from profile_theme import light_styles, load_config
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets/profile"
@@ -30,10 +31,6 @@ GLYPHS = {
     "I": ("11111", "00100", "00100", "00100", "11111"),
     " ": ("00000",) * 5,
 }
-
-
-def load_config():
-    return json.loads((ROOT / "profile/config.json").read_text(encoding="utf-8"))
 
 
 def canvas(width, height, title, description=None):
@@ -80,8 +77,13 @@ def render_terminal(config):
     command_width = 15 * len(config["command"])
     template = Template((ROOT / "profile/terminal.svg.template").read_text(encoding="utf-8"))
     height = max(445, baseline + 32)
+    light = config["light_palette"]
+    styles = light_styles(palette, light, (
+        f'.control-yellow{{fill:{light["control_yellow"]}}}'
+        f'.control-green{{fill:{light["control_green"]}}}'
+    ))
     return template.substitute(
-        **palette, name=escape(config["name"]), prompt_user=escape(config["prompt_user"]),
+        **palette, light_styles=styles, name=escape(config["name"]), prompt_user=escape(config["prompt_user"]),
         command=escape(config["command"]), command_width=command_width,
         command_steps=len(config["command"]), cursor_x=309 + command_width,
         description=escape("EF monogram. " + " ".join(details)), details="\n".join(rows),
@@ -133,13 +135,17 @@ def render_prompt(config, command="", args="", footer=False):
     ):
         SubElement(line, "tspan", fill=palette[shade], attrib={"class": css}).text = value
     if footer:
+        cursor_color = config["light_palette"]["cyan"]
+        SubElement(root, "style").text = f"@media (prefers-color-scheme: light) {{.cursor{{fill:{cursor_color}}}}}"
         rect(root, width - 20, 8, 8, 15, palette["cyan"], 1, **{"class": "cursor"})
     return root
 
 
-def render_project(palette, project):
+def render_project(config, project):
+    palette = config["palette"]
     width = 442
     root = canvas(width, 161, project["name"], project_label(project))
+    SubElement(root, "style").text = light_styles(palette, config["light_palette"])
     rect(root, 1, 1, width - 2, 159, palette["card"], 11, palette["border"])
     SubElement(root, "path", d="M21 20h14v15H21zm3 3v9m0 0h11", fill="none", stroke=palette["blue"])
     text(root, 46, 33, project["name"], 18, palette["blue"], **{"font-weight": "600"})
@@ -180,16 +186,23 @@ def render_stack(config):
     root = canvas(900, height, "Technical stack", ". ".join(
         f'{label}: {", ".join(name for _, name in entries)}' for label, entries in config["stack"].items()
     ))
+    light = config["light_palette"]
+    styles = light_styles(palette, light, (
+        f'.technology-icon{{fill:{light["technology_icon"]}}}'
+        f'.control-amber{{fill:{light["control_yellow"]}}}'
+        f'.control-green{{fill:{light["control_green"]}}}'
+    ))
+    SubElement(root, "style").text = styles
     rect(root, 1, 1, 898, height - 2, palette["panel"], 12, palette["border"])
     rect(root, 2, 2, 896, 35, palette["surface"], 10)
     for index, color in enumerate(("red", "amber", "green")):
-        SubElement(root, "circle", cx=str(21 + 14 * index), cy="19", r="4", fill=palette[color])
+        SubElement(root, "circle", cx=str(21 + 14 * index), cy="19", r="4", fill=palette[color], attrib={"class": f"control-{color}"})
     text(root, 450, 24, "zsh · ~/stack", 13, palette["muted"], **{"text-anchor": "middle"})
     for label, y, chips in lines:
         if label:
             text(root, 24, y + 5, label, 15, palette["muted"])
         for mark, name, x in chips:
-            rect(root, x, y - 15, 32, 30, palette["border"], 5)
+            rect(root, x, y - 15, 32, 30, palette["border"], 5, **{"class": "technology-icon"})
             text(root, x + 16, y + 4, mark, 12, palette["cyan"], **{"text-anchor": "middle"})
             text(root, x + 40, y + 5, name, 15, palette["text"])
     return root
@@ -245,7 +258,7 @@ def main():
     for section, (command, args) in COMMANDS.items():
         write_svg(f"heading-{section}", render_prompt(config, command, args))
     for project in config["projects"]:
-        write_svg(f'project-{project["id"]}', render_project(config["palette"], project))
+        write_svg(f'project-{project["id"]}', render_project(config, project))
     write_svg("stack", render_stack(config))
     write_svg("footer", render_prompt(config, footer=True))
     (ROOT / "README.md").write_text(render_readme(config), encoding="utf-8")

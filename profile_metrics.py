@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
 from commitcity import Day
+from profile_theme import light_styles
 from render_profile import ASSETS, ROOT, canvas, load_config, rect, text, write_svg
 
 SNAPSHOT = ROOT / "profile/metrics.json"
@@ -85,7 +86,7 @@ def language_segments(language_bytes):
     return leading + ([("Other languages", other)] if other else [])
 
 
-def render_metrics(metrics, palette):
+def render_metrics(metrics, palette, light_palette=None):
     repo_count = metrics.get("public_source_repos")
     repo_value = "—" if repo_count is None else f"{repo_count:,}"
     stats = (
@@ -100,6 +101,8 @@ def render_metrics(metrics, palette):
     ) + ". Language composition in publicly owned non-fork repositories: " + (
         ", ".join(f"{name} {size / total:.1%}" for name, size in languages) or "No detected languages"
     ))
+    if light_palette:
+        ET.SubElement(root, "style").text = light_styles(palette, light_palette)
     for index, (label, value, scope, accent) in enumerate(stats):
         x = 1 + index * 302
         rect(root, x, 1, 294, 112, palette["card"], 11, palette["border"])
@@ -138,7 +141,7 @@ def main():
     else:
         metrics = collect_metrics(config["login"], read_calendar(CALENDAR), os.environ.get("GITHUB_TOKEN"))
         args.snapshot.write_text(json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    write_svg("metrics", render_metrics(metrics, config["palette"]), args.output_dir)
+    write_svg("metrics", render_metrics(metrics, config["palette"], config["light_palette"]), args.output_dir)
 
 
 if __name__ == "__main__":
