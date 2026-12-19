@@ -114,25 +114,26 @@ def render_prompt(config, command="", args="", footer=False):
     palette = config["palette"]
     prompt = config["prompt_user"] + ":~$"
     label = " ".join(filter(None, (prompt, command, args)))
-    width = 28 + len(label) * 9 + (16 if footer else 0)
-    root = canvas(width, 32, label)
-    rect(root, 0.5, 0.5, width - 1, 31, palette["panel"], 6, palette["border"])
-    line = text(root, 10, 21, "", 15, palette["text"],
-                **{"font-weight": "600", "xml:space": "preserve"})
-    for value, shade in (
-        (config["prompt_user"], "green"), (":~$", "cyan"),
-        (" " + command if command else "", "lavender"),
-        (" " + args if args else "", "text"),
+    width = 14 + len(label) * 9 + (16 if footer else 0)
+    root = canvas(width, 30, label)
+    SubElement(root, "style").text = """
+      @media (prefers-color-scheme: light) {
+        .user { fill:#38601d } .path { fill:#16607c }
+        .command { fill:#7044a9 } .args { fill:#344365 }
+      }
+      @keyframes blink { 50% { opacity:0 } }
+      .cursor { animation:blink 1.1s step-end 5 }
+      @media (prefers-reduced-motion: reduce) { .cursor { animation:none } }
+    """
+    line = text(root, 0, 20, "", 15, palette["text"], **{"font-weight": "600", "xml:space": "preserve"})
+    for value, shade, css in (
+        (config["prompt_user"], "green", "user"), (":~$", "cyan", "path"),
+        (" " + command if command else "", "lavender", "command"),
+        (" " + args if args else "", "text", "args"),
     ):
-        if value:
-            SubElement(line, "tspan", fill=palette[shade]).text = value
+        SubElement(line, "tspan", fill=palette[shade], attrib={"class": css}).text = value
     if footer:
-        SubElement(root, "style").text = """
-          @keyframes blink { 50% { opacity:0 } }
-          .cursor { animation:blink 1.1s step-end 5 }
-          @media (prefers-reduced-motion: reduce) { .cursor { animation:none } }
-        """
-        rect(root, width - 24, 9, 8, 15, palette["cyan"], 1, **{"class": "cursor"})
+        rect(root, width - 20, 8, 8, 15, palette["cyan"], 1, **{"class": "cursor"})
     return root
 
 

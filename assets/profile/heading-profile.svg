@@ -1,1 +1,9 @@
-<svg font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xmlns="http://www.w3.org/2000/svg" width="253" height="32" viewBox="0 0 253 32" role="img"><title>elham@github:~$ ./profile</title><rect x="0.5" y="0.5" width="252" height="31" fill="#161722" rx="6" stroke="#292E42" /><text font-size="15" font-weight="600" xml:space="preserve" x="10" y="21" fill="#C0CAF5"><tspan fill="#9ECE6A">elham@github</tspan><tspan fill="#7DCFFF">:~$</tspan><tspan fill="#BB9AF7"> ./profile</tspan></text></svg>
+<svg font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xmlns="http://www.w3.org/2000/svg" width="239" height="30" viewBox="0 0 239 30" role="img"><title>elham@github:~$ ./profile</title><style>
+      @media (prefers-color-scheme: light) {
+        .user { fill:#38601d } .path { fill:#16607c }
+        .command { fill:#7044a9 } .args { fill:#344365 }
+      }
+      @keyframes blink { 50% { opacity:0 } }
+      .cursor { animation:blink 1.1s step-end 5 }
+      @media (prefers-reduced-motion: reduce) { .cursor { animation:none } }
+    </style><text font-size="15" font-weight="600" xml:space="preserve" x="0" y="20" fill="#C0CAF5"><tspan class="user" fill="#9ECE6A">elham@github</tspan><tspan class="path" fill="#7DCFFF">:~$</tspan><tspan class="command" fill="#BB9AF7"> ./profile</tspan><tspan class="args" fill="#C0CAF5" /></text></svg>
