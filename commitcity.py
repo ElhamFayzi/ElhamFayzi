@@ -7,6 +7,7 @@ import os
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
+from random import Random
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from xml.etree.ElementTree import Element, SubElement, tostring
@@ -24,11 +25,12 @@ query CommitCity($login: String!) {
 """
 # Background, text, empty tile, roof, and two visible wall colors.
 THEMES = {
-    "midnight": ("#0b101a", "#f1f5f9", "#293647", "#8958ef", "#38115f", "#5922ac"),
+    "midnight": ("#070b15", "#f1f5f9", "#161f2e", "#52d8f5", "#12223c", "#203554"),
     "daylight": ("#f4f8fc", "#172b46", "#dbe6f1", "#3794fc", "#2464bb", "#194d92"),
     "sunset": ("#211327", "#ffe8dc", "#432640", "#ffae83", "#bd5476", "#853e67"),
 }
 TILE = 0.82
+NIGHT_ROOFS = ("#24549c", "#3688e4", "#52d8f5")
 # The week axis slopes down about 10° and the weekday axis about 34°.
 WEEK_STEP = (21, 3.9)
 WEEKDAY_STEP = (-18, 12)
@@ -93,6 +95,27 @@ def faces(x, y, height):
             [base[2], base[3], roof[3], roof[2]], roof]
 
 
+def add_windows(tile, walls, day, light, shadow):
+    rng = Random(day.toordinal())
+    lit_windows, dark_windows = [], []
+    for wall, columns in zip(walls, (2, 3)):
+        bottom_left, bottom_right, _, top_left = wall
+        height = bottom_left[1] - top_left[1]
+        dx = (bottom_right[0] - bottom_left[0]) / columns
+        dy = (bottom_right[1] - bottom_left[1]) / columns
+        for floor in range(int(height / 9)):
+            for column in range(columns):
+                offset = column + 0.18
+                x = bottom_left[0] + offset * dx
+                y = bottom_left[1] + offset * dy - floor * 9 - 3
+                window = (f"M{x:.1f},{y:.1f} l{dx * 0.62:.1f},{dy * 0.62:.1f} "
+                          "v-3.5 " f"l{-dx * 0.62:.1f},{-dy * 0.62:.1f} Z")
+                (lit_windows if rng.random() < 0.72 else dark_windows).append(window)
+    for windows, color in ((dark_windows, shadow), (lit_windows, light)):
+        if windows:
+            SubElement(tile, "path", d=" ".join(windows), fill=color, attrib={"aria-hidden": "true"})
+
+
 def render(days, theme="midnight"):
     background, ink, empty, roof, right, left = THEMES[theme]
     earliest = min(day.date for day in days)
@@ -125,11 +148,30 @@ def render(days, theme="midnight"):
         f"{date_range}  ·  {total:,} contributions. Each tile is a day. Taller buildings represent more contributions."
     )
     SubElement(svg, "rect", width=str(width), height=str(height), rx="24", fill=background)
-    muted = "#94a3b8" if theme == "midnight" else ink
+    is_night = theme == "midnight"
+    if is_night:
+        pattern = SubElement(SubElement(svg, "defs"), "pattern", id="city-grid",
+                             width="60", height="60", patternUnits="userSpaceOnUse")
+        SubElement(pattern, "path", d="M0 60V0H60", fill="none", stroke="#263550",
+                   attrib={"stroke-opacity": "0.30"})
+        SubElement(svg, "rect", width=str(width), height=str(height), rx="24", fill="url(#city-grid)")
+    muted = "#94a3b8" if is_night else ink
     header = SubElement(svg, "g", fill=ink, attrib={"font-family": "system-ui, sans-serif"})
+    SubElement(header, "text", x="18", y="62", attrib={
+        "font-size": "46", "font-weight": "700",
+    }).text = "Contribution City"
+    command = SubElement(header, "text", x="18", y="97", attrib={
+        "font-family": "ui-monospace, SFMono-Regular, Consolas, monospace",
+        "font-size": "23", "font-weight": "600",
+    })
+    command_accent = right if theme == "daylight" else roof
+    span_days = (latest - earliest).days + 1
+    SubElement(command, "tspan", fill=command_accent).text = "$"
+    SubElement(command, "tspan").text = f" contribution-city --last {span_days}d"
+    SubElement(command, "tspan", fill=muted, attrib={"font-size": "20"}).text = (
+        "  # one building per active day"
+    )
     for label, x, y, size, color, align, weight in (
-        ("Contribution City", 18, 62, 46, ink, "start", 700),
-        (date_range, 18, 97, 24, muted, "start", 400),
         (f"{total:,}", width - 18, 62, 46, roof if theme != "daylight" else right, "end", 700),
         ("Contributions", width - 18, 97, 24, muted, "end", 400),
     ):
@@ -147,11 +189,16 @@ def render(days, theme="midnight"):
     for day, building in buildings:
         tile = SubElement(city, "g")
         SubElement(tile, "title").text = f"{day.date} · {day.count} contributions"
-        colors = (right, left, roof) if day.count else (empty,)
+        roof_color = roof
+        if is_night and day.count:
+            roof_color = NIGHT_ROOFS[min(2, int(3 * day.count / peak))]
+        colors = (right, left, roof_color) if day.count else (empty,)
         for face, color in zip(building, colors):
             points_attr = " ".join(f"{x:.2f},{y:.2f}" for x, y in face)
             SubElement(tile, "polygon", points=points_attr, fill=color, stroke=background,
                        attrib={"stroke-width": "0.65", "stroke-linejoin": "round"})
+        if day.count:
+            add_windows(tile, building[:2], day.date, "#9be7f5" if is_night else ink, background)
     labels = SubElement(svg, "g", fill=muted, transform=transform, attrib={
         "font-family": "system-ui, sans-serif", "font-size": "18",
         "text-anchor": "middle", "dominant-baseline": "central",
