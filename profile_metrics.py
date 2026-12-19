@@ -91,13 +91,13 @@ def render_metrics(metrics, palette, light_palette=None):
     repo_value = "—" if repo_count is None else f"{repo_count:,}"
     stats = (
         ("Contributions", f'{metrics["contributions"]:,}', f'{metrics["days"]} calendar days', "cyan"),
-        ("Public source repos", repo_value, "Excludes forks and profile repo", "lavender"),
-        ("Pull requests", f'{metrics["public_pull_requests"]:,}', "Public PRs opened", "green"),
+        ("Public source repos", repo_value, "", "lavender"),
+        ("Pull requests", f'{metrics["public_pull_requests"]:,}', "Public PRs", "green"),
     )
     total = sum(metrics["language_bytes"].values())
     languages = language_segments(metrics["language_bytes"])
     root = canvas(900, 263, "GitHub developer metrics", ". ".join(
-        f"{label}: {value}. {scope}" for label, value, scope, _ in stats
+        f"{label}: {value}" + (f". {scope}" if scope else "") for label, value, scope, _ in stats
     ) + ". Language composition in publicly owned non-fork repositories: " + (
         ", ".join(f"{name} {size / total:.1%}" for name, size in languages) or "No detected languages"
     ))
@@ -108,7 +108,8 @@ def render_metrics(metrics, palette, light_palette=None):
         rect(root, x, 1, 294, 112, palette["card"], 11, palette["border"])
         text(root, x + 17, 28, label, 15, palette["muted"])
         text(root, x + 17, 67, value, 33, palette[accent], **{"font-weight": "600"})
-        text(root, x + 17, 95, scope, 13, palette["muted"])
+        if scope:
+            text(root, x + 17, 95, scope, 13, palette["muted"])
     rect(root, 1, 125, 898, 137, palette["card"], 11, palette["border"])
     text(root, 19, 151, "Repository language composition", 16, palette["text"])
     text(root, 19, 173, "GitHub Linguist bytes in public, non-fork repositories", 13, palette["muted"])
