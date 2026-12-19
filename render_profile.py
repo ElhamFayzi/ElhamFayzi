@@ -14,7 +14,7 @@ COMMANDS = {
     "about": ("cat", "about.md"),
     "profile": ("./profile", ""),
     "honors": ("cat", "honors.log"),
-    "projects": ("ls", "-lh ~/projects"),
+    "projects": ("ls", "-lh ~/featured"),
     "stack": ("cat", "stack.json"),
     "metrics": ("./metrics", "--github"),
     "activity": ("./commitcity", ""),
@@ -140,23 +140,44 @@ def render_prompt(config, command="", args="", footer=False):
     return root
 
 
-def render_project(config, project):
+def render_project(config, project, height, lines):
     palette = config["palette"]
     width = 442
-    root = canvas(width, 161, project["name"], project_label(project))
+    root = canvas(width, height, project["name"], project_label(project))
     SubElement(root, "style").text = light_styles(palette, config["light_palette"])
-    rect(root, 1, 1, width - 2, 159, palette["card"], 11, palette["border"])
+    rect(root, 1, 1, width - 2, height - 2, palette["card"], 11, palette["border"])
     SubElement(root, "path", d="M21 20h14v15H21zm3 3v9m0 0h11", fill="none", stroke=palette["blue"])
     text(root, 46, 33, project["name"], 18, palette["blue"], **{"font-weight": "600"})
     if project.get("url"):
         text(root, 411, 33, "↗", 17, palette["muted"])
-    for row, line in enumerate(wrap(project["description"], width=51)):
+    description, award, stack = lines
+    for row, line in enumerate(description):
         text(root, 21, 62 + row * 18, line, 13, palette["text"])
-    if project.get("achievement"):
-        text(root, 21, 120, project["achievement"], 13, palette["amber"])
-    SubElement(root, "circle", cx="25", cy="139", r="4", fill=palette["blue"])
-    text(root, 38, 143, project["stack"], 13, palette["muted"])
+    for row, line in enumerate(award):
+        text(root, 21, 70 + (len(description) + row) * 18, line, 13, palette["amber"])
+    stack_y = height - 18 - (len(stack) - 1) * 18
+    SubElement(root, "circle", cx="25", cy=str(stack_y - 4), r="4", fill=palette["blue"])
+    for row, line in enumerate(stack):
+        text(root, 38, stack_y + row * 18, line, 13, palette["muted"])
     return root
+
+
+def write_project_cards(config):
+    projects = config["projects"]
+    if not projects:
+        return
+    cards = [
+        (wrap(project["description"], width=51),
+         wrap(project.get("achievement", ""), width=51),
+         wrap(project["stack"], width=47))
+        for project in projects
+    ]
+    height = max(161, max(
+        66 + 18 * sum(map(len, lines)) + (8 if lines[1] else 0) for lines in cards
+    ))
+    for project, lines in zip(projects, cards):
+        card = render_project(config, project, height, lines)
+        write_svg(f'project-{project["id"]}', card)
 
 
 def project_label(project):
@@ -260,8 +281,7 @@ def main():
     write_svg("hero", render_hero(config))
     for section, (command, args) in COMMANDS.items():
         write_svg(f"heading-{section}", render_prompt(config, command, args))
-    for project in config["projects"]:
-        write_svg(f'project-{project["id"]}', render_project(config, project))
+    write_project_cards(config)
     write_svg("stack", render_stack(config))
     write_svg("footer", render_prompt(config, footer=True))
     (ROOT / "README.md").write_text(render_readme(config), encoding="utf-8")
