@@ -2,4 +2,3 @@ __pycache__/
 *.py[cod]
 .env
 .env.*
-/profile/metrics-notes.local.md
