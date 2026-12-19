@@ -39,13 +39,9 @@ I like building software around decisions people actually have to make, from pic
 
 <img src="assets/profile/metrics.svg" alt="GitHub contribution totals, public source repositories, pull requests, and repository language composition." width="900">
 
-[Metrics data](profile/metrics.json) · [How the metrics are counted](profile/README.md#metrics)
-
 <h2><img src="assets/profile/heading-activity.svg" alt="elham@github:~$ ./commitcity"></h2>
 
 ![CommitCity, a 3D skyline built from my GitHub contribution calendar](assets/commitcity.svg)
-
-Built with Python and SVG and refreshed through GitHub Actions.
 
 <hr>
 <img src="assets/profile/footer.svg" alt="elham@github:~$">
