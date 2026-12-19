@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1404" height="710" viewBox="0 0 1404 710"
+     role="img" aria-labelledby="title description">
+  <title id="title">Elham Fayzi’s developer terminal</title>
+  <desc id="description">EF monogram. Education: Wake Forest University (May 2028). Degrees: B.S. Computer Science &amp; B.S. Statistics (Double Major). Gpa: 3.98 | Dean’s List (all semesters). Experience: SEO Tech · Software Engineer Intern / Wake Forest · Reinforcement Learning Research Assistant. Interests: Software Engineering · Systems Programming / Artificial Intelligence · Quantitative Finance / Maths and Stats. Hobbies: Chess · Speedcubing (12s PR) · Nature photography. Languages: Trilingual (English · Persian · Turkish) / German (Basic).</desc>
+  <defs>
+    <linearGradient id="panel" x2="0" y2="1">
+      <stop stop-color="#0D1117"/>
+      <stop offset="1" stop-color="#11131d"/>
+    </linearGradient>
+    <linearGradient id="monogram" x2="1" y2="1">
+      <stop stop-color="#7AA2F7"/>
+      <stop offset="1" stop-color="#7DCFFF"/>
+    </linearGradient>
+    <clipPath id="command-clip" clipPathUnits="userSpaceOnUse">
+      <rect class="command-reveal" x="305" y="88" width="270" height="40"/>
+    </clipPath>
+    <style>
+      text { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .command-reveal {
+        transform-origin: 305px 0;
+        animation: type-command 760ms steps(18, end) 180ms both;
+      }
+      .cursor {
+        animation: follow-command 760ms steps(18, end) 180ms both,
+                   blink 1.1s step-end 940ms 5;
+      }
+      @keyframes type-command { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      @keyframes follow-command { from { transform: translateX(-270px); } to { transform: translateX(0); } }
+      @keyframes blink { 50% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .command-reveal, .cursor { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1402" height="708" rx="24" fill="url(#panel)" stroke="#292E42" stroke-width="2"/>
+  <path d="M25 2H1379A23 23 0 0 1 1402 25V57H2V25A23 23 0 0 1 25 2Z" fill="#202230"/>
+  <path d="M2 57H1402" stroke="#292E42"/>
+  <g aria-hidden="true">
+    <circle cx="34" cy="29" r="6" fill="#F7768E"/>
+    <circle cx="55" cy="29" r="6" fill="#E0AF68"/>
+    <circle cx="76" cy="29" r="6" fill="#9ECE6A"/>
+  </g>
+  <text x="702" y="35" text-anchor="middle" font-size="17" fill="#9AA5CE">zsh · ~/profile</text>
+
+  <text x="56" y="115" font-size="25" font-weight="600" textLength="210" lengthAdjust="spacingAndGlyphs"><tspan fill="#9ECE6A">elham@github</tspan><tspan fill="#7DCFFF">:~</tspan><tspan fill="#C0CAF5">$</tspan></text>
+  <text x="305" y="115" font-size="25" fill="#BB9AF7" textLength="270"
+        lengthAdjust="spacingAndGlyphs" clip-path="url(#command-clip)">neofetch --profile</text>
+  <rect class="cursor" x="579" y="94" width="12" height="25" rx="2" fill="#7DCFFF" aria-hidden="true"/>
+
+  <g aria-hidden="true">
+    <rect x="56" y="149" width="306" height="258" rx="14" fill="#161722" stroke="#323a56"/>
+    <path d="M78 183v-12h12m238 0h12v12M78 373v12h12m238 0h12v-12"
+          fill="none" stroke="#414b6c" stroke-width="2"/>
+    <path d="M106 217h86v18h-66v30h54v18h-54v30h66v18h-86z
+             M220 217h92v18h-72v32h58v18h-58v46h-20z" fill="url(#monogram)"/>
+    <path d="M106 351h206" stroke="#3d4666" stroke-dasharray="3 6"/>
+  </g>
+
+  <path d="M407 157v530" stroke="#292E42"/>
+  <g font-size="26">
+    <text x="438" y="174" fill="#7DCFFF">education</text>
+    <text x="632" y="174" fill="#C0CAF5">Wake Forest University (May 2028)</text>
+    <text x="438" y="216" fill="#7DCFFF">degrees</text>
+    <text x="632" y="216" fill="#C0CAF5" textLength="720" lengthAdjust="spacingAndGlyphs">B.S. Computer Science &amp; B.S. Statistics (Double Major)</text>
+    <text x="438" y="258" fill="#7DCFFF">GPA</text>
+    <text x="632" y="258" fill="#C0CAF5">3.98 | Dean’s List (all semesters)</text>
+    <text x="438" y="335" fill="#7DCFFF">experience</text>
+    <text x="632" y="335" fill="#C0CAF5">SEO Tech · Software Engineer Intern</text>
+    <text x="632" y="370" fill="#C0CAF5" textLength="720" lengthAdjust="spacingAndGlyphs">Wake Forest · Reinforcement Learning Research Assistant</text>
+    <text x="438" y="447" fill="#7DCFFF">interests</text>
+    <text x="632" y="447" fill="#C0CAF5">Software Engineering · Systems Programming</text>
+    <text x="632" y="482" fill="#C0CAF5">Artificial Intelligence · Quantitative Finance</text>
+    <text x="632" y="517" fill="#C0CAF5">Maths and Stats</text>
+    <text x="438" y="559" fill="#7DCFFF">hobbies</text>
+    <text x="632" y="559" fill="#C0CAF5" textLength="720" lengthAdjust="spacingAndGlyphs">Chess · Speedcubing (12s PR) · Nature photography</text>
+    <text x="438" y="601" fill="#7DCFFF">languages</text>
+    <text x="632" y="601" fill="#C0CAF5">Trilingual (English · Persian · Turkish)</text>
+    <text x="632" y="636" fill="#C0CAF5">German (Basic)</text>
+  </g>
+</svg>
