@@ -202,7 +202,7 @@ def project_label(project):
 def honors_description(honors):
     return " ".join(
         f'{category}. ' + " ".join(
-            f'{award["label"].capitalize()}: {award["title"]}.'
+            f'{award.get("accessible_label", award["label"].capitalize())}: {award["title"]}.'
             + (f' {award["detail"]}.' if award.get("detail") else "")
             for award in awards
         )
@@ -212,7 +212,7 @@ def honors_description(honors):
 
 def render_honors(config):
     palette = config["palette"]
-    accents = {"GOLD": "amber", "BRONZE": "bronze", "MENTION": "slate_blue",
+    accents = {"GOLD": "amber", "BRONZE": "bronze", "HON. MENTION": "slate_blue",
                "FELLOWSHIP": "lavender", "AWARD": "cyan"}
     width, label_x, description_x = 750, 12, 156
     rows = []

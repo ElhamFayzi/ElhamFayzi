@@ -218,7 +218,8 @@
         "title": "International Youth Math Challenge (IYMC)"
       },
       {
-        "label": "MENTION",
+        "label": "HON. MENTION",
+        "accessible_label": "Honorable Mention",
         "title": "International Iranian Geometry Olympiad (IGO)"
       }
     ],
