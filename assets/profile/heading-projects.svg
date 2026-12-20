@@ -1,6 +1,1 @@
-<svg font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xmlns="http://www.w3.org/2000/svg" width="311" height="30" viewBox="0 0 311 30" role="img"><title>elham@github:~$ ls -lh ~/featured</title><style>
-
-      @keyframes blink { 50% { opacity:0 } }
-      .cursor { animation:blink 1.1s step-end 5 }
-      @media (prefers-reduced-motion: reduce) { .cursor { animation:none } }
-    </style><text font-size="15" font-weight="600" xml:space="preserve" x="0" y="20" fill="#C0CAF5"><tspan class="user" fill="#9ECE6A">elham@github</tspan><tspan class="path" fill="#7DCFFF">:~$</tspan><tspan class="command" fill="#BB9AF7"> ls</tspan><tspan class="args" fill="#C0CAF5"> -lh ~/featured</tspan></text></svg>
+<svg font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xmlns="http://www.w3.org/2000/svg" width="131" height="30" viewBox="0 0 131 30" role="img"><title>~/featured/</title><style></style><text font-size="15" font-weight="600" xml:space="preserve" x="0" y="20" fill="#C0CAF5"><tspan fill="#7DCFFF">❯ </tspan><tspan fill="#BB9AF7">~/</tspan><tspan fill="#C0CAF5">featured/</tspan></text></svg>

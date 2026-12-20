@@ -170,7 +170,7 @@ def render(days, theme="midnight"):
     header = SubElement(svg, "g", fill=ink, attrib={"font-family": "system-ui, sans-serif"})
     SubElement(header, "text", x="18", y="62", attrib={
         "font-size": "46", "font-weight": "700",
-    }).text = "Contribution City"
+    }).text = "CommitCity"
     command = SubElement(header, "text", x="18", y="97", attrib={
         "font-family": "ui-monospace, SFMono-Regular, Consolas, monospace",
         "font-size": "23", "font-weight": "600",
@@ -178,7 +178,7 @@ def render(days, theme="midnight"):
     command_accent = right if theme == "daylight" else roof
     span_days = (latest - earliest).days + 1
     SubElement(command, "tspan", fill=command_accent, attrib={"class": "city-accent"}).text = "$"
-    SubElement(command, "tspan").text = f" contribution-city --last {span_days}d"
+    SubElement(command, "tspan").text = f" commitcity --last {span_days}d"
     SubElement(command, "tspan", fill=muted, attrib={"font-size": "20"}).text = (
         "  # one building per active day"
     )

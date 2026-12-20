@@ -16,19 +16,27 @@
     </clipPath>
     <style>
       text { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      :root {
+        --typing-duration: 760ms;
+        --typing-delay: 180ms;
+      }
       .command-reveal {
         transform-origin: 305px 0;
-        animation: type-command 760ms steps(${command_steps}, end) 180ms both;
+        animation: type-command var(--typing-duration) steps(${command_steps}, end) var(--typing-delay) both;
       }
       .cursor {
-        animation: follow-command 760ms steps(${command_steps}, end) 180ms both,
-                   blink 1.1s step-end 940ms 5;
+        animation: follow-command var(--typing-duration) steps(${command_steps}, end) var(--typing-delay) both,
+                   blink 1.1s step-end calc(var(--typing-duration) + var(--typing-delay)) 5;
+      }
+      .profile-output {
+        animation: reveal-profile var(--typing-duration) step-end calc(var(--typing-delay) + 500ms) both;
       }
       @keyframes type-command { from { transform: scaleX(0); } to { transform: scaleX(1); } }
       @keyframes follow-command { from { transform: translateX(-${command_width}px); } to { transform: translateX(0); } }
+      @keyframes reveal-profile { from { opacity: 0; } to { opacity: 1; } }
       @keyframes blink { 50% { opacity: 0; } }
       @media (prefers-reduced-motion: reduce) {
-        .command-reveal, .cursor { animation: none; }
+        .command-reveal, .cursor, .profile-output { animation: none; }
       }
       ${light_styles}
     </style>
@@ -49,17 +57,19 @@
         lengthAdjust="spacingAndGlyphs" clip-path="url(#command-clip)">${command}</text>
   <rect class="cursor" x="${cursor_x}" y="94" width="12" height="25" rx="2" fill="${cyan}" aria-hidden="true"/>
 
-  <g aria-hidden="true">
-    <rect x="56" y="149" width="306" height="258" rx="14" fill="${panel}" stroke="${monogram_border}"/>
-    <path d="M78 183v-12h12m238 0h12v12M78 373v12h12m238 0h12v-12"
-          fill="none" stroke="${monogram_detail}" stroke-width="2"/>
-    <path d="M106 217h86v18h-66v30h54v18h-54v30h66v18h-86z
-             M220 217h92v18h-72v32h58v18h-58v46h-20z" fill="url(#monogram)"/>
-    <path d="M106 351h206" stroke="${monogram_rule}" stroke-dasharray="3 6"/>
-  </g>
+  <g class="profile-output">
+    <g aria-hidden="true">
+      <rect x="56" y="149" width="306" height="258" rx="14" fill="${panel}" stroke="${monogram_border}"/>
+      <path d="M78 183v-12h12m238 0h12v12M78 373v12h12m238 0h12v-12"
+            fill="none" stroke="${monogram_detail}" stroke-width="2"/>
+      <path d="M106 217h86v18h-66v30h54v18h-54v30h66v18h-86z
+               M220 217h92v18h-72v32h58v18h-58v46h-20z" fill="url(#monogram)"/>
+      <path d="M106 351h206" stroke="${monogram_rule}" stroke-dasharray="3 6"/>
+    </g>
 
-  <path d="M407 157v${divider_height}" stroke="${border}"/>
-  <g font-size="26">
+    <path d="M407 157v${divider_height}" stroke="${border}"/>
+    <g font-size="26">
 ${details}
+    </g>
   </g>
 </svg>

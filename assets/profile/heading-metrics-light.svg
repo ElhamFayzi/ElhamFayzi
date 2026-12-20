@@ -1,7 +1,9 @@
-<svg font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xmlns="http://www.w3.org/2000/svg" width="320" height="30" viewBox="0 0 320 30" role="img"><title>elham@github:~$ ./metrics --github</title><style>
-.user { fill:#38601d } .path { fill:#16607c }
-        .command { fill:#7044a9 } .args { fill:#344365 }
-      @keyframes blink { 50% { opacity:0 } }
-      .cursor { animation:blink 1.1s step-end 5 }
-      @media (prefers-reduced-motion: reduce) { .cursor { animation:none } }
-    </style><text font-size="15" font-weight="600" xml:space="preserve" x="0" y="20" fill="#C0CAF5"><tspan class="user" fill="#9ECE6A">elham@github</tspan><tspan class="path" fill="#7DCFFF">:~$</tspan><tspan class="command" fill="#BB9AF7"> ./metrics</tspan><tspan class="args" fill="#C0CAF5"> --github</tspan></text></svg>
+<svg font-family="&quot;JetBrains Mono&quot;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xmlns="http://www.w3.org/2000/svg" width="113" height="30" viewBox="0 0 113 30" role="img"><title>~/metrics</title><style>[fill="#C0CAF5"]{fill:#343B58}
+[stroke="#C0CAF5"]{stroke:#343B58}
+[stop-color="#C0CAF5"]{stop-color:#343B58}
+[fill="#7DCFFF"]{fill:#076678}
+[stroke="#7DCFFF"]{stroke:#076678}
+[stop-color="#7DCFFF"]{stop-color:#076678}
+[fill="#BB9AF7"]{fill:#7040A8}
+[stroke="#BB9AF7"]{stroke:#7040A8}
+[stop-color="#BB9AF7"]{stop-color:#7040A8}</style><text font-size="15" font-weight="600" xml:space="preserve" x="0" y="20" fill="#C0CAF5"><tspan fill="#7DCFFF">❯ </tspan><tspan fill="#BB9AF7">~/</tspan><tspan fill="#C0CAF5">metrics</tspan></text></svg>
