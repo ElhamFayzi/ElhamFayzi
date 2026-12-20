@@ -7,7 +7,7 @@
 <a name="about"></a>
 <h2><a href="assets/profile/heading-about.svg#gh-dark-mode-only"><img src="assets/profile/heading-about.svg" alt="~/about.md"></a><a href="assets/profile/heading-about-light.svg#gh-light-mode-only"><img src="assets/profile/heading-about-light.svg" alt="~/about.md"></a></h2>
 
-I like building software around decisions people actually have to make, from picking an event to running a multiplayer game. I’m also exploring how intelligent systems learn and how mathematics can help explain their decisions.
+I'm a junior at Wake Forest University double-majoring in Computer Science and Statistics, with a background in competitive mathematics. I enjoy building software that solves meaningful problems and understanding how things work beneath the surface, from low-level systems to the mathematical foundations of intelligent algorithms. In addition to software engineering, I'm also interested in how computational and statistical methods can be applied to financial markets and complex real-world problems.
 
 <a name="profile"></a>
 <h2><a href="assets/profile/heading-profile.svg#gh-dark-mode-only"><img src="assets/profile/heading-profile.svg" alt="~/profile"></a><a href="assets/profile/heading-profile-light.svg#gh-light-mode-only"><img src="assets/profile/heading-profile-light.svg" alt="~/profile"></a></h2>
