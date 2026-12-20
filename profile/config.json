@@ -76,7 +76,7 @@
   ],
   "login": "ElhamFayzi",
   "subtitle": "Computer Science & Statistics",
-  "about": "I like building software around decisions people actually have to make, from picking an event to running a multiplayer game. I’m also exploring how intelligent systems learn and how mathematics can help explain their decisions.",
+  "about": "I'm a junior at Wake Forest University double-majoring in Computer Science and Statistics, with a background in competitive mathematics. I enjoy building software that solves meaningful problems and understanding how things work beneath the surface, from low-level systems to the mathematical foundations of intelligent algorithms. In addition to software engineering, I'm also interested in how computational and statistical methods can be applied to financial markets and complex real-world problems.",
   "links": [
     [
       "GitHub",
@@ -97,7 +97,7 @@
       "name": "PettyCourt",
       "url": "https://github.com/ElhamFayzi/Petty_Court",
       "description": "AI-powered multiplayer courtroom game featuring a 7-phase state machine, a 13-endpoint REST API, and a fault-tolerant verdict engine backed by 100+ unit tests.",
-      "stack": "Python · Flask · SQLAlchemy · JavaScript · Gemini",
+      "stack": "Python · Flask · SQLAlchemy · SQLite · JavaScript · Gemini API · Railway",
       "achievement": "Most Unique Project Award · SEO Hackathon"
     },
     {
@@ -105,7 +105,7 @@
       "name": "Event Whisperer",
       "url": "https://github.com/ElhamFayzi/Event_Whisperer",
       "description": "Intelligent event discovery platform orchestrating a five-stage recommendation pipeline across four external APIs, with AI-powered personalized ranking, geolocation, and real-time driving distance and travel time estimates.",
-      "stack": "Python · Flask · SQLAlchemy · JavaScript · REST APIs · Gemini"
+      "stack": "Python · Flask · SQLAlchemy · SQLite · JavaScript · REST APIs · Gemini API"
     },
     {
       "id": "commitcity",
