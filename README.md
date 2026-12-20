@@ -41,6 +41,3 @@ I'm a junior at Wake Forest University double-majoring in Computer Science and S
 <h2><a href="assets/profile/heading-activity.svg#gh-dark-mode-only"><img src="assets/profile/heading-activity.svg" alt="~/contributions"></a><a href="assets/profile/heading-activity-light.svg#gh-light-mode-only"><img src="assets/profile/heading-activity-light.svg" alt="~/contributions"></a></h2>
 
 <a href="assets/commitcity.svg#gh-dark-mode-only"><img src="assets/commitcity.svg" alt="CommitCity, a 3D skyline built from my GitHub contribution calendar"></a><a href="assets/commitcity-light.svg#gh-light-mode-only"><img src="assets/commitcity-light.svg" alt="CommitCity, a 3D skyline built from my GitHub contribution calendar"></a>
-
-<hr>
-<a href="assets/profile/footer.svg#gh-dark-mode-only"><img src="assets/profile/footer.svg" alt="elham@github:~$"></a><a href="assets/profile/footer-light.svg#gh-light-mode-only"><img src="assets/profile/footer-light.svg" alt="elham@github:~$"></a>
