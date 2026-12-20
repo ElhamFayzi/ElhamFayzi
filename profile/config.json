@@ -26,13 +26,13 @@
   },
   "details": [
     {
-      "label": "education",
+      "label": "Education",
       "lines": [
         "Wake Forest University (May 2028)"
       ]
     },
     {
-      "label": "degrees",
+      "label": "Degrees",
       "lines": [
         "B.S. Computer Science & B.S. Statistics (Double Major)"
       ]
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "label": "experience",
+      "label": "Experience",
       "lines": [
         "SEO Tech · Software Engineer Intern",
         "Wake Forest · Reinforcement Learning Research Assistant"
@@ -52,7 +52,7 @@
       "space_before": true
     },
     {
-      "label": "interests",
+      "label": "Interests",
       "lines": [
         "Software Engineering · Systems Programming",
         "Artificial Intelligence · Quantitative Finance",
@@ -61,13 +61,13 @@
       "space_before": true
     },
     {
-      "label": "hobbies",
+      "label": "Hobbies",
       "lines": [
         "Chess · Speedcubing (12s PR) · Nature photography"
       ]
     },
     {
-      "label": "languages",
+      "label": "Languages",
       "lines": [
         "Trilingual (English · Persian · Turkish)",
         "German (Basic)"

@@ -72,7 +72,7 @@ def render_terminal(config):
             rows.append(f'    <text x="632" y="{baseline}" fill="{palette["text"]}"{fit}>{escape(line)}</text>')
             baseline += 35
         baseline += 7
-        details.append(f'{field["label"].capitalize()}: {" / ".join(field["lines"])}.')
+        details.append(f'{field["label"]}: {" / ".join(field["lines"])}.')
     command_width = 15 * len(config["command"])
     template = Template((ROOT / "profile/terminal.svg.template").read_text(encoding="utf-8"))
     height = max(445, baseline + 32)
@@ -275,7 +275,7 @@ def render_readme(config):
     links = ' &nbsp;·&nbsp; '.join(f'<a href="{escape(url)}">{escape(label)} ↗</a>' for label, url in config["links"])
     sections.append(f'<p align="center">{links}</p>')
     sections.extend((heading("about"), config["about"], heading("profile")))
-    details = " ".join(f'{field["label"].capitalize()}: {" / ".join(field["lines"])}.' for field in config["details"])
+    details = " ".join(f'{field["label"]}: {" / ".join(field["lines"])}.' for field in config["details"])
     sections.append(image("assets/profile-terminal.svg", f'EF monogram and developer profile. {details}', 900))
     sections.append(heading("honors"))
     sections.append(image("assets/profile/honors.svg", honors_description(config["honors"]), 750))

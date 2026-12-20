@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1404" height="710" viewBox="0 0 1404 710"
      role="img" aria-labelledby="title description">
   <title id="title">Elham Fayzi’s developer terminal</title>
-  <desc id="description">EF monogram. Education: Wake Forest University (May 2028). Degrees: B.S. Computer Science &amp; B.S. Statistics (Double Major). Gpa: 3.98 | Dean’s List (all semesters). Experience: SEO Tech · Software Engineer Intern / Wake Forest · Reinforcement Learning Research Assistant. Interests: Software Engineering · Systems Programming / Artificial Intelligence · Quantitative Finance / Maths and Stats. Hobbies: Chess · Speedcubing (12s PR) · Nature photography. Languages: Trilingual (English · Persian · Turkish) / German (Basic).</desc>
+  <desc id="description">EF monogram. Education: Wake Forest University (May 2028). Degrees: B.S. Computer Science &amp; B.S. Statistics (Double Major). GPA: 3.98 | Dean’s List (all semesters). Experience: SEO Tech · Software Engineer Intern / Wake Forest · Reinforcement Learning Research Assistant. Interests: Software Engineering · Systems Programming / Artificial Intelligence · Quantitative Finance / Maths and Stats. Hobbies: Chess · Speedcubing (12s PR) · Nature photography. Languages: Trilingual (English · Persian · Turkish) / German (Basic).</desc>
   <defs>
     <linearGradient id="panel" x2="0" y2="1">
       <stop stop-color="#0D1117"/>
@@ -117,22 +117,22 @@
 
     <path d="M407 157v530" stroke="#292E42"/>
     <g font-size="26">
-    <text x="438" y="174" fill="#7DCFFF">education</text>
+    <text x="438" y="174" fill="#7DCFFF">Education</text>
     <text x="632" y="174" fill="#C0CAF5">Wake Forest University (May 2028)</text>
-    <text x="438" y="216" fill="#7DCFFF">degrees</text>
+    <text x="438" y="216" fill="#7DCFFF">Degrees</text>
     <text x="632" y="216" fill="#C0CAF5" textLength="720" lengthAdjust="spacingAndGlyphs">B.S. Computer Science &amp; B.S. Statistics (Double Major)</text>
     <text x="438" y="258" fill="#7DCFFF">GPA</text>
     <text x="632" y="258" fill="#C0CAF5">3.98 | Dean’s List (all semesters)</text>
-    <text x="438" y="335" fill="#7DCFFF">experience</text>
+    <text x="438" y="335" fill="#7DCFFF">Experience</text>
     <text x="632" y="335" fill="#C0CAF5">SEO Tech · Software Engineer Intern</text>
     <text x="632" y="370" fill="#C0CAF5" textLength="720" lengthAdjust="spacingAndGlyphs">Wake Forest · Reinforcement Learning Research Assistant</text>
-    <text x="438" y="447" fill="#7DCFFF">interests</text>
+    <text x="438" y="447" fill="#7DCFFF">Interests</text>
     <text x="632" y="447" fill="#C0CAF5">Software Engineering · Systems Programming</text>
     <text x="632" y="482" fill="#C0CAF5">Artificial Intelligence · Quantitative Finance</text>
     <text x="632" y="517" fill="#C0CAF5">Maths and Stats</text>
-    <text x="438" y="559" fill="#7DCFFF">hobbies</text>
+    <text x="438" y="559" fill="#7DCFFF">Hobbies</text>
     <text x="632" y="559" fill="#C0CAF5" textLength="720" lengthAdjust="spacingAndGlyphs">Chess · Speedcubing (12s PR) · Nature photography</text>
-    <text x="438" y="601" fill="#7DCFFF">languages</text>
+    <text x="438" y="601" fill="#7DCFFF">Languages</text>
     <text x="632" y="601" fill="#C0CAF5">Trilingual (English · Persian · Turkish)</text>
     <text x="632" y="636" fill="#C0CAF5">German (Basic)</text>
     </g>
