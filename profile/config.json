@@ -110,7 +110,7 @@
     {
       "id": "commitcity",
       "name": "CommitCity",
-      "url": "https://github.com/ElhamFayzi/ElhamFayzi/blob/main/commitcity.py",
+      "url": "https://github.com/ElhamFayzi/CommitCity",
       "description": "Automated 3D visualization of GitHub contribution history using isometric projection, custom SVG rendering, and dynamic day/night themes, refreshed daily through GitHub Actions.",
       "stack": "Python · SVG · GraphQL · GitHub Actions"
     },
