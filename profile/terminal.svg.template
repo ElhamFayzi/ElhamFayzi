@@ -11,6 +11,34 @@
       <stop stop-color="${blue}"/>
       <stop offset="1" stop-color="${cyan}"/>
     </linearGradient>
+    <path id="ef-monogram" d="M106 217h86v18h-66v30h54v18h-54v30h66v18h-86z
+                              M220 217h92v18h-72v32h58v18h-58v46h-20z"/>
+    <clipPath id="monogram-panel-clip">
+      <rect x="57" y="150" width="304" height="256" rx="13"/>
+    </clipPath>
+    <clipPath id="monogram-letters-clip">
+      <use href="#ef-monogram"/>
+    </clipPath>
+    <linearGradient id="scan-trail" x2="0" y2="1">
+      <stop stop-color="#568BFC" stop-opacity="0"/>
+      <stop offset=".30" stop-color="#568BFC" stop-opacity=".08"/>
+      <stop offset=".44" stop-color="#63B9FF" stop-opacity=".25"/>
+      <stop offset=".50" stop-color="#8EEBFF" stop-opacity=".58"/>
+      <stop offset=".56" stop-color="#63B9FF" stop-opacity=".25"/>
+      <stop offset=".70" stop-color="#568BFC" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#568BFC" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scan-core">
+      <stop stop-color="#7DDCFF" stop-opacity="0"/>
+      <stop offset=".12" stop-color="#B5F3FF"/>
+      <stop offset=".88" stop-color="#D9FCFF"/>
+      <stop offset="1" stop-color="#7DDCFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scan-letter-light" x2="0" y2="1">
+      <stop stop-color="#B5F3FF" stop-opacity="0"/>
+      <stop offset=".50" stop-color="#C8F7FF" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#B5F3FF" stop-opacity="0"/>
+    </linearGradient>
     <clipPath id="command-clip" clipPathUnits="userSpaceOnUse">
       <rect class="command-reveal" x="305" y="88" width="${command_width}" height="40"/>
     </clipPath>
@@ -19,6 +47,8 @@
       :root {
         --typing-duration: 760ms;
         --typing-delay: 180ms;
+        --output-pause: 500ms;
+        --output-delay: calc(var(--typing-delay) + var(--output-pause));
       }
       .command-reveal {
         transform-origin: 305px 0;
@@ -29,14 +59,26 @@
                    blink 1.1s step-end calc(var(--typing-duration) + var(--typing-delay)) 5;
       }
       .profile-output {
-        animation: reveal-profile var(--typing-duration) step-end calc(var(--typing-delay) + 500ms) both;
+        animation: reveal-profile var(--typing-duration) step-end var(--output-delay) both;
+      }
+      .scan-sweep {
+        opacity: 0;
+        animation: scan-monogram 2.6s ease-in-out calc(var(--output-delay) + var(--typing-duration)) 1 both;
+      }
+      @keyframes scan-monogram {
+        0%, 100% { transform: translateY(0); opacity: 0; }
+        7%, 80% { opacity: .86; }
+        50% { transform: translateY(256px); opacity: .86; }
+      }
+      @media (prefers-color-scheme: light) {
+        .scan-effects { opacity: .52; }
       }
       @keyframes type-command { from { transform: scaleX(0); } to { transform: scaleX(1); } }
       @keyframes follow-command { from { transform: translateX(-${command_width}px); } to { transform: translateX(0); } }
       @keyframes reveal-profile { from { opacity: 0; } to { opacity: 1; } }
       @keyframes blink { 50% { opacity: 0; } }
       @media (prefers-reduced-motion: reduce) {
-        .command-reveal, .cursor, .profile-output { animation: none; }
+        .command-reveal, .cursor, .profile-output, .scan-sweep { animation: none; }
       }
       ${light_styles}
     </style>
@@ -62,9 +104,17 @@
       <rect x="56" y="149" width="306" height="258" rx="14" fill="${panel}" stroke="${monogram_border}"/>
       <path d="M78 183v-12h12m238 0h12v12M78 373v12h12m238 0h12v-12"
             fill="none" stroke="${monogram_detail}" stroke-width="2"/>
-      <path d="M106 217h86v18h-66v30h54v18h-54v30h66v18h-86z
-               M220 217h92v18h-72v32h58v18h-58v46h-20z" fill="url(#monogram)"/>
+      <use href="#ef-monogram" fill="url(#monogram)"/>
       <path d="M106 351h206" stroke="${monogram_rule}" stroke-dasharray="3 6"/>
+      <g class="scan-effects" clip-path="url(#monogram-panel-clip)">
+        <g class="scan-sweep">
+          <rect x="57" y="126" width="304" height="48" fill="url(#scan-trail)"/>
+          <rect x="58" y="149.25" width="302" height="1.5" rx=".75" fill="url(#scan-core)"/>
+        </g>
+        <g clip-path="url(#monogram-letters-clip)">
+          <rect class="scan-sweep" x="57" y="136" width="304" height="28" fill="url(#scan-letter-light)"/>
+        </g>
+      </g>
     </g>
 
     <path d="M407 157v${divider_height}" stroke="${border}"/>
