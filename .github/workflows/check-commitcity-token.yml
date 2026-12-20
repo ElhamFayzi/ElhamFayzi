@@ -1,0 +1,23 @@
+name: Check CommitCity built-in token
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the contribution calendar
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          COMMITCITY_USER: ${{ vars.COMMITCITY_USER || github.repository_owner }}
+        run: |
+          python3 commitcity.py --user "$COMMITCITY_USER" --check-calendar | tee -a "$GITHUB_STEP_SUMMARY"

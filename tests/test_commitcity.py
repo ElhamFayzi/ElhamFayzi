@@ -1,8 +1,11 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 from xml.etree import ElementTree
 
 from commitcity import Day, THEMES, faces, main, parse_calendar, project, render
@@ -21,6 +24,20 @@ class CommitCityTests(unittest.TestCase):
             self.assertEqual(len(svg.findall("./svg:g/svg:g", NS)), 365)
             expected = render(parse_calendar(json.loads(FIXTURE.read_text())), "sunset")
             self.assertEqual(output.read_text(), expected)
+
+    def test_check_calendar_fetches_and_reports_without_writing_svg(self):
+        payload = json.loads(FIXTURE.read_text())
+        days = parse_calendar(payload)
+        output = StringIO()
+        with tempfile.TemporaryDirectory() as directory:
+            svg = Path(directory) / "must-not-write.svg"
+            with patch.dict("os.environ", {"GITHUB_TOKEN": "test-token"}), \
+                    patch("commitcity.fetch", return_value=payload) as fetch, redirect_stdout(output):
+                main(["--user", "example", "--output", str(svg), "--check-calendar"])
+            fetch.assert_called_once_with("example", "test-token")
+            self.assertFalse(svg.exists())
+        self.assertIn(f"{days[0].date} through {days[-1].date}", output.getvalue())
+        self.assertIn(f"{sum(day.count for day in days):,} contributions", output.getvalue())
 
     def test_projection_and_faces(self):
         self.assertLess(project(0, 1)[0], 0)

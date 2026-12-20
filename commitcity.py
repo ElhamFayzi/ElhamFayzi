@@ -241,6 +241,7 @@ def main(argv=None):
     parser.add_argument("--theme", choices=THEMES, default="midnight")
     parser.add_argument("--output", type=Path, default=Path("assets/commitcity.svg"))
     parser.add_argument("--github-pair", action="store_true", help="Write fixed dark and light images for GitHub")
+    parser.add_argument("--check-calendar", action="store_true", help="Report calendar totals without writing an SVG")
     args = parser.parse_args(argv)
     try:
         if args.fixture:
@@ -250,7 +251,13 @@ def main(argv=None):
             if not token:
                 parser.error("Set GITHUB_TOKEN to fetch live GitHub data.")
             payload = fetch(args.user, token)
-        svg = render(parse_calendar(payload), args.theme)
+        days = parse_calendar(payload)
+        if args.check_calendar:
+            total = sum(day.count for day in days)
+            print(f"Calendar: {days[0].date} through {days[-1].date}")
+            print(f"{len(days)} calendar days · {total:,} contributions")
+            return
+        svg = render(days, args.theme)
         if args.github_pair:
             write_theme_pair(args.output, svg)
         else:
