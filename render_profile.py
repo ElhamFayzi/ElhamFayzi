@@ -199,6 +199,46 @@ def project_label(project):
     return " ".join(filter(None, (project["description"], project.get("achievement"), project["stack"])))
 
 
+def honors_description(honors):
+    return " ".join(
+        f'{category}. ' + " ".join(
+            f'{award["label"].capitalize()}: {award["title"]}.'
+            + (f' {award["detail"]}.' if award.get("detail") else "")
+            for award in awards
+        )
+        for category, awards in honors.items()
+    )
+
+
+def render_honors(config):
+    palette = config["palette"]
+    accents = {"GOLD": "amber", "BRONZE": "bronze", "MENTION": "slate_blue",
+               "FELLOWSHIP": "lavender", "AWARD": "cyan"}
+    width, label_x, description_x = 750, 12, 156
+    rows = []
+    y = 21
+    for category, awards in config["honors"].items():
+        if rows:
+            y += 13
+        rows.append((label_x, y, category.upper(), 13, "muted", {"letter-spacing": "1.1"}))
+        y += 25
+        for award in awards:
+            label = award["label"]
+            rows.append((label_x, y, f"[{label}]", 15, accents[label], {"font-weight": "600"}))
+            for key, shade, step in (("title", "text", 20), ("detail", "muted", 18)):
+                for line in wrap(award.get(key, ""), width=62, break_on_hyphens=False):
+                    rows.append((description_x, y, line, 15, shade, {}))
+                    y += step
+            y += 3
+
+    root = canvas(width, y + 2, "Honors", honors_description(config["honors"]))
+    colors = {shade: palette[shade] for shade in ("text", "muted", *accents.values())}
+    SubElement(root, "style").text = light_styles(colors, config["light_palette"])
+    for x, baseline, value, size, shade, attrs in rows:
+        text(root, x, baseline, value, size, palette[shade], **attrs)
+    return root
+
+
 def render_stack(config):
     palette = config["palette"]
     # Measure each row before creating the canvas so added skills can wrap.
@@ -267,11 +307,7 @@ def render_readme(config):
     details = " ".join(f'{field["label"].capitalize()}: {" / ".join(field["lines"])}.' for field in config["details"])
     sections.append(image("assets/profile-terminal.svg", f'EF monogram and developer profile. {details}', 900))
     sections.append(heading("honors"))
-    honors = []
-    for category, awards in config["honors"].items():
-        honors.append(f"- **{category}**")
-        honors.extend(f"  - **{award}** · {organization}" for award, organization in awards)
-    sections.append("\n".join(honors))
+    sections.append(image("assets/profile/honors.svg", honors_description(config["honors"]), 750))
     sections.append(heading("projects"))
     cards = []
     for project in config["projects"]:
@@ -297,6 +333,7 @@ def main():
     write_svg("hero", render_hero(config))
     for section, path in SECTION_PATHS.items():
         write_svg(f"heading-{section}", render_section_path(config, path))
+    write_svg("honors", render_honors(config))
     write_project_cards(config)
     write_svg("stack", render_stack(config))
     write_svg("footer", render_prompt(config, footer=True))

@@ -17,15 +17,7 @@ I like building software around decisions people actually have to make, from pic
 <a name="honors"></a>
 <h2><a href="assets/profile/heading-honors.svg#gh-dark-mode-only"><img src="assets/profile/heading-honors.svg" alt="~/honors.log"></a><a href="assets/profile/heading-honors-light.svg#gh-light-mode-only"><img src="assets/profile/heading-honors-light.svg" alt="~/honors.log"></a></h2>
 
-- **International Mathematics Competitions**
-  - **Gold Medal** · International Mathematics Without Borders Tournament
-  - **Bronze Medal** · Final Mathematical Cup (FMC)
-  - **Bronze Medal** · International Youth Math Challenge (IYMC)
-  - **Honorable Mention** · International Iranian Geometry Olympiad (IGO)
-- **Research**
-  - **URECA Research Fellowship Awardee** · Wake Forest University
-- **Hackathon Awards**
-  - **Most Unique Project Award** · PettyCourt at the SEO Tech Hackathon
+<a href="assets/profile/honors.svg#gh-dark-mode-only"><img src="assets/profile/honors.svg" alt="International Mathematics. Gold: International Mathematics Without Borders Tournament. Bronze: Final Mathematical Cup (FMC). Bronze: International Youth Math Challenge (IYMC). Mention: International Iranian Geometry Olympiad (IGO). Research. Fellowship: Selected for URECA Research Fellowship. Wake Forest University. Software Engineering. Award: Most Unique Project Award. PettyCourt · SEO Tech Hackathon." width="750"></a><a href="assets/profile/honors-light.svg#gh-light-mode-only"><img src="assets/profile/honors-light.svg" alt="International Mathematics. Gold: International Mathematics Without Borders Tournament. Bronze: Final Mathematical Cup (FMC). Bronze: International Youth Math Challenge (IYMC). Mention: International Iranian Geometry Olympiad (IGO). Research. Fellowship: Selected for URECA Research Fellowship. Wake Forest University. Software Engineering. Award: Most Unique Project Award. PettyCourt · SEO Tech Hackathon." width="750"></a>
 
 <a name="featured"></a>
 <h2><a href="assets/profile/heading-projects.svg#gh-dark-mode-only"><img src="assets/profile/heading-projects.svg" alt="~/featured/"></a><a href="assets/profile/heading-projects-light.svg#gh-light-mode-only"><img src="assets/profile/heading-projects-light.svg" alt="~/featured/"></a></h2>

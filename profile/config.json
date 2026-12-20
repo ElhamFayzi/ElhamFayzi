@@ -20,7 +20,9 @@
     "terminal_shade": "#11131d",
     "monogram_border": "#323a56",
     "monogram_detail": "#414b6c",
-    "monogram_rule": "#3d4666"
+    "monogram_rule": "#3d4666",
+    "bronze": "#D29C78",
+    "slate_blue": "#A0B4DF"
   },
   "details": [
     {
@@ -202,35 +204,37 @@
     ]
   },
   "honors": {
-    "International Mathematics Competitions": [
-      [
-        "Gold Medal",
-        "International Mathematics Without Borders Tournament"
-      ],
-      [
-        "Bronze Medal",
-        "Final Mathematical Cup (FMC)"
-      ],
-      [
-        "Bronze Medal",
-        "International Youth Math Challenge (IYMC)"
-      ],
-      [
-        "Honorable Mention",
-        "International Iranian Geometry Olympiad (IGO)"
-      ]
+    "International Mathematics": [
+      {
+        "label": "GOLD",
+        "title": "International Mathematics Without Borders Tournament"
+      },
+      {
+        "label": "BRONZE",
+        "title": "Final Mathematical Cup (FMC)"
+      },
+      {
+        "label": "BRONZE",
+        "title": "International Youth Math Challenge (IYMC)"
+      },
+      {
+        "label": "MENTION",
+        "title": "International Iranian Geometry Olympiad (IGO)"
+      }
     ],
     "Research": [
-      [
-        "URECA Research Fellowship Awardee",
-        "Wake Forest University"
-      ]
+      {
+        "label": "FELLOWSHIP",
+        "title": "Selected for URECA Research Fellowship",
+        "detail": "Wake Forest University"
+      }
     ],
-    "Hackathon Awards": [
-      [
-        "Most Unique Project Award",
-        "PettyCourt at the SEO Tech Hackathon"
-      ]
+    "Software Engineering": [
+      {
+        "label": "AWARD",
+        "title": "Most Unique Project Award",
+        "detail": "PettyCourt · SEO Tech Hackathon"
+      }
     ]
   },
   "light_palette": {
@@ -253,7 +257,9 @@
     "monogram_detail": "#8194B6",
     "monogram_rule": "#AAB9D1",
     "control_yellow": "#BF871A",
-    "control_green": "#5B8836"
+    "control_green": "#5B8836",
+    "bronze": "#874B2E",
+    "slate_blue": "#4B6298"
   },
   "city_palette": {
     "background": "#070b15",
