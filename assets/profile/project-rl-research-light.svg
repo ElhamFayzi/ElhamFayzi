@@ -48,4 +48,10 @@
 [stop-color="#414b6c"]{stop-color:#8194B6}
 [fill="#3d4666"]{fill:#AAB9D1}
 [stroke="#3d4666"]{stroke:#AAB9D1}
-[stop-color="#3d4666"]{stop-color:#AAB9D1}</style><rect x="1" y="1" width="440" height="198" fill="#141923" rx="11" stroke="#292E42" /><path d="M21 20h14v15H21zm3 3v9m0 0h11" fill="none" stroke="#7AA2F7" /><text font-size="18" font-weight="600" x="46" y="33" fill="#7AA2F7">Reinforcement Learning Research</text><text font-size="13" x="21" y="62" fill="#C0CAF5">Undergraduate research exploring safety and</text><text font-size="13" x="21" y="80" fill="#C0CAF5">explainability in reinforcement learning through</text><text font-size="13" x="21" y="98" fill="#C0CAF5">mathematical modeling, policy optimization, and</text><text font-size="13" x="21" y="116" fill="#C0CAF5">interpretable agent decision-making.</text><circle cx="25" cy="178" r="4" fill="#7AA2F7" /><text font-size="13" x="38" y="182" fill="#9AA5CE">Python · Reinforcement Learning · OpenAI Gym</text></svg>
+[stop-color="#3d4666"]{stop-color:#AAB9D1}
+[fill="#D29C78"]{fill:#874B2E}
+[stroke="#D29C78"]{stroke:#874B2E}
+[stop-color="#D29C78"]{stop-color:#874B2E}
+[fill="#A0B4DF"]{fill:#4B6298}
+[stroke="#A0B4DF"]{stroke:#4B6298}
+[stop-color="#A0B4DF"]{stop-color:#4B6298}</style><rect x="1" y="1" width="440" height="198" fill="#141923" rx="11" stroke="#292E42" /><path d="M21 20h14v15H21zm3 3v9m0 0h11" fill="none" stroke="#7AA2F7" /><text font-size="18" font-weight="600" x="46" y="33" fill="#7AA2F7">Reinforcement Learning Research</text><text font-size="13" x="21" y="62" fill="#C0CAF5">Undergraduate research exploring safety and</text><text font-size="13" x="21" y="80" fill="#C0CAF5">explainability in reinforcement learning through</text><text font-size="13" x="21" y="98" fill="#C0CAF5">mathematical modeling, policy optimization, and</text><text font-size="13" x="21" y="116" fill="#C0CAF5">interpretable agent decision-making.</text><circle cx="25" cy="178" r="4" fill="#7AA2F7" /><text font-size="13" x="38" y="182" fill="#9AA5CE">Python · Reinforcement Learning · OpenAI Gym</text></svg>
